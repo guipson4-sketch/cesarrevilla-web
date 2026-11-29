@@ -1579,6 +1579,10 @@ IM_FOTOS_EXTRA = [
 ]
 IM_FOTOS_TODAS = IM_FOTOS + IM_FOTOS_EXTRA
 IM28_DIR = "img/lluvias-28nov/"
+IM28_VIDEOS = [(1, "Testimonio de una vecina de la zona afectada", "37 s"), (2, "Motobomba drenando el agua acumulada", "24 s"),
+               (3, "Recorrido con vecinas junto al agua acumulada", "25 s"), (4, "Diálogo con vecinos entre las viviendas", "23 s"),
+               (5, "Motobomba drenando una calle inundada", "13 s"), (6, "Recorrido por una calle inundada", "25 s"), (7, "Calle inundada y vecinos", "18 s")]
+IM28_VID_DUR = {1: 37, 2: 24, 3: 25, 4: 23, 5: 13, 6: 25, 7: 18}
 _z28 = "zonas afectadas por las lluvias en Veintiséis de Octubre y Castilla, Piura, 28 de noviembre de 2026"
 IM28_FOTOS = [
     ("01-madrugada-recorrido-con-la-presidenta.jpg", "Recorrido de madrugada con la presidenta", "Recorrido de madrugada por una calle inundada de Piura junto a la presidenta Keiko Fujimori, 28 de noviembre de 2026"),
@@ -1624,11 +1628,12 @@ SM_EXTRA = {}  # path -> xml de imágenes/videos para el sitemap
 def _sm_img(lista, d=None):
     d = d or IM_DIR
     return "".join(f"<image:image><image:loc>{BASE}/{d}{f}</image:loc><image:caption>{esc(cap)}</image:caption></image:image>" for f, cap, alt in lista)
-def _sm_vid():
-    return "".join(f"<video:video><video:thumbnail_loc>{BASE}/{IM_DIR}poster-{n}.jpg</video:thumbnail_loc><video:title>{esc(t)}</video:title>"
-                   f"<video:description>{esc(t)}. Video de la noche del 27 de noviembre de 2026 durante las lluvias en Piura.</video:description>"
-                   f"<video:content_loc>{BASE}/{IM_DIR}video-{n}.mp4</video:content_loc><video:duration>{IM_VID_DUR[n]}</video:duration>"
-                   f"<video:publication_date>2026-11-27</video:publication_date></video:video>" for n, t, d in IM_VIDEOS)
+def _sm_vid(videos=None, d=None, durs=None, cuando="la noche del 27 de noviembre de 2026", fecha="2026-11-27"):
+    videos = videos or IM_VIDEOS; d = d or IM_DIR; durs = durs or IM_VID_DUR
+    return "".join(f"<video:video><video:thumbnail_loc>{BASE}/{d}poster-{n}.jpg</video:thumbnail_loc><video:title>{esc(t)}</video:title>"
+                   f"<video:description>{esc(t)}. Video de {cuando} durante las lluvias en Piura.</video:description>"
+                   f"<video:content_loc>{BASE}/{d}video-{n}.mp4</video:content_loc><video:duration>{durs[n]}</video:duration>"
+                   f"<video:publication_date>{fecha}</video:publication_date></video:video>" for n, t, dd in videos)
 IM_TITULO = "La presidenta Keiko Fujimori llega a Piura y encabeza la respuesta a la emergencia por lluvias"
 IM_BAJADA = "El diputado César Revilla coordina con los ministros Marco Antonio Vinelli y Rafael Belaunde la distribución de ayuda y la supervisión de los equipos de respuesta en las zonas más afectadas."
 IM_NOTA = [
@@ -1643,11 +1648,12 @@ def im_galeria(lista=None, d=None):
         f'<figure><a href="~/{d}{f}" target="_blank" rel="noopener"><img src="~/{d}{f}" alt="{esc(alt)}" loading="lazy" width="800" height="600"></a>'
         f'</figure>' for f, cap, alt in (lista or IM_FOTOS))
     return f'<div class="gallery im-gallery">{figs}</div>'
-def im_videos():
+def im_videos(videos=None, d=None, cuando="noche del 27 de noviembre"):
+    videos = videos or IM_VIDEOS; dd = d or IM_DIR
     vs = "".join(
-        f'<figure class="im-video"><video controls preload="none" playsinline poster="~/{IM_DIR}poster-{n}.jpg" title="{esc(t)}" aria-label="{esc(t)}">'
-        f'<source src="~/{IM_DIR}video-{n}.mp4" type="video/mp4"></video>'
-        f'<figcaption>{esc(t)} · {d} · noche del 27 de noviembre</figcaption></figure>' for n, t, d in IM_VIDEOS)
+        f'<figure class="im-video"><video controls preload="none" playsinline poster="~/{dd}poster-{n}.jpg" title="{esc(t)}" aria-label="{esc(t)}">'
+        f'<source src="~/{dd}video-{n}.mp4" type="video/mp4"></video>'
+        f'<figcaption>{esc(t)} · {dur} · {cuando}</figcaption></figure>' for n, t, dur in videos)
     return f'<div class="im-videos">{vs}</div>'
 IM_SEC = f"""<h2 id="ignacio-merino">27 de noviembre: respuesta a las lluvias en Ignacio Merino</h2>
 <article class="im-nota">
@@ -1770,6 +1776,8 @@ add("galeria-fenomeno-el-nino.html", "Galería del Fenómeno El Niño en Piura: 
 <h2 id="fotos-28-noviembre">Fotos: 28 de noviembre, motobombas en Veintiséis de Octubre y Castilla</h2>
 <p>Desde la madrugada, César Revilla acompañó a la presidenta Keiko Fujimori en su llegada a Piura. Durante el día, según publicó, se gestionó y trasladó motobombas al asentamiento humano Armando Villanueva del Campo y a Villa la Luna, en Veintiséis de Octubre, y a El Indio, en Castilla. <a href="https://www.facebook.com/reel/1841439950389211" target="_blank" rel="noopener">Ver el video en Facebook</a>.</p>
 {im_galeria(IM28_FOTOS, IM28_DIR)}
+<h2>Videos: 28 de noviembre</h2>
+{im_videos(IM28_VIDEOS, IM28_DIR, "28 de noviembre")}
 <h2>Fotos: noche del 27 de noviembre, Ignacio Merino</h2>
 {im_galeria(IM_FOTOS_TODAS)}
 <h2>Videos: noche del 27 de noviembre</h2>
@@ -1780,7 +1788,7 @@ add("galeria-fenomeno-el-nino.html", "Galería del Fenómeno El Niño en Piura: 
 </div>
 <h2>Preguntas frecuentes</h2>
 {''.join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in GAL_FAQ)}
-<p class="upd">Fotos del 27 y 28 de noviembre de 2026. Los videos de Facebook se muestran incrustados desde las cuentas de César Revilla.</p>
+<p class="upd">Fotos y videos del 27 y 28 de noviembre de 2026. Los videos de Facebook se muestran incrustados desde las cuentas de César Revilla.</p>
 </div></section>""",
     h1="Galería del Fenómeno El Niño en Piura: fotos y videos",
     lead="Las lluvias y la respuesta a la emergencia, en imágenes y con fecha.",
@@ -1788,9 +1796,12 @@ add("galeria-fenomeno-el-nino.html", "Galería del Fenómeno El Niño en Piura: 
     ld_extra=im_ld(True, IM_FOTOS_TODAS) + [{"@context": "https://schema.org", "@type": "ImageGallery",
                "name": "Fotos del 28 de noviembre de 2026: motobombas en Veintiséis de Octubre y Castilla, Piura", "dateCreated": "2026-11-28", "inLanguage": "es-PE",
                "image": [{"@type": "ImageObject", "contentUrl": f"{BASE}/{IM28_DIR}{f}", "url": f"{BASE}/{IM28_DIR}{f}", "name": cap, "description": alt,
-                          "uploadDate": "2026-11-28", "encodingFormat": "image/jpeg"} for f, cap, alt in IM28_FOTOS]}] + [{"@context": "https://schema.org", "@type": "FAQPage",
+                          "uploadDate": "2026-11-28", "encodingFormat": "image/jpeg"} for f, cap, alt in IM28_FOTOS]}] + [
+               {"@context": "https://schema.org", "@type": "VideoObject", "name": t, "description": f"{t}. Video del 28 de noviembre de 2026 en zonas afectadas por las lluvias en Veintiséis de Octubre y Castilla, Piura.",
+                "thumbnailUrl": f"{BASE}/{IM28_DIR}poster-{n}.jpg", "uploadDate": "2026-11-28", "duration": _dur(IM28_VID_DUR[n]),
+                "contentUrl": f"{BASE}/{IM28_DIR}video-{n}.mp4", "inLanguage": "es-PE"} for n, t, d in IM28_VIDEOS] + [{"@context": "https://schema.org", "@type": "FAQPage",
                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in GAL_FAQ]}])
-SM_EXTRA["galeria-fenomeno-el-nino.html"] = _sm_img(IM28_FOTOS, IM28_DIR) + _sm_img(IM_FOTOS_TODAS) + _sm_vid()
+SM_EXTRA["galeria-fenomeno-el-nino.html"] = _sm_img(IM28_FOTOS, IM28_DIR) + _sm_img(IM_FOTOS_TODAS) + _sm_vid(IM28_VIDEOS, IM28_DIR, IM28_VID_DUR, "el 28 de noviembre de 2026", "2026-11-28") + _sm_vid()
 
 # ============ REPORTA TU PROBLEMA POR LAS LLUVIAS ============
 REPORTE_WA_B64 = "NTE5NDE2MDg3MzE="   # número que recibe los reportes, en base64 (no va en texto plano en la página)

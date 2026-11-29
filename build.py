@@ -1643,6 +1643,12 @@ IM_SEC = f"""<h2 id="ignacio-merino">27 de noviembre: respuesta a las lluvias en
 
 # ============ REVILLA EN EL FEN (galería de videos y fotos) ============
 FEN_ITEMS = [  # más nuevo primero; cada ítem: fecha ISO, fecha legible, título, texto de César, fuente (url), etiqueta de fuente, nota Explica
+    dict(iso="2026-11-28", fecha="28 de noviembre de 2026",
+         lugar="Veintiséis de Octubre y Castilla, Piura", titulo="Motobombas para Armando Villanueva del Campo, Villa la Luna y El Indio",
+         cita="¡Piura, no estás sola! Desde la madrugada recibimos y acompañamos a nuestra presidenta Keiko Fujimori, quien llegó a Piura para atender personalmente esta emergencia. Asimismo, hemos logrado gestionar y trasladar motobombas al asentamiento humano Armando Villanueva del Campo, Villa la Luna en Veintiséis de Octubre, y a otras zonas afectadas, como el Indio, del distrito de Castilla. En estos momentos difíciles, la solidaridad debe convertirse en acción. Seguiremos trabajando y recorriendo las zonas afectadas para llevar ayuda a quienes más lo necesitan. Estamos para servir, estamos para ayudar y estamos con nuestra gente. ¡Fuerza, Piura!",
+         fb="https://www.facebook.com/reel/1841439950389211",
+         resumen="César Revilla publicó que acompañó desde la madrugada a la presidenta Keiko Fujimori en su llegada a Piura y que gestionó el traslado de motobombas al asentamiento humano Armando Villanueva del Campo y a Villa la Luna, en Veintiséis de Octubre, y a El Indio, en Castilla.",
+         explica=None),
     dict(iso="2026-11-27", fecha="27 de noviembre de 2026",
          lugar="Ignacio Merino, Piura", titulo="Supervisión del SARE de Ignacio Merino junto a la presidenta Keiko Fujimori",
          cita="Junto a nuestra presidenta Keiko Sofia Fujimori Higuchi, supervisamos en campo la respuesta del SARE de Ignacio Merino ante las lluvias. Seguimos en la cancha, trabajando por la seguridad y bienestar de las familias piuranas.",

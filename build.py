@@ -1578,6 +1578,26 @@ IM_FOTOS_EXTRA = [
     ("16-funcionarios-durante-el-recorrido.jpg", "Funcionarios durante el recorrido, noche del 27 de noviembre", "Funcionarios con camisas de Perú Responde durante un recorrido, de noche"),
 ]
 IM_FOTOS_TODAS = IM_FOTOS + IM_FOTOS_EXTRA
+IM28_DIR = "img/lluvias-28nov/"
+_z28 = "zonas afectadas por las lluvias en Veintiséis de Octubre y Castilla, Piura, 28 de noviembre de 2026"
+IM28_FOTOS = [
+    ("01-madrugada-recorrido-con-la-presidenta.jpg", "Recorrido de madrugada con la presidenta", "Recorrido de madrugada por una calle inundada de Piura junto a la presidenta Keiko Fujimori, 28 de noviembre de 2026"),
+    ("02-madrugada-presidenta-y-autoridades.jpg", "La presidenta y autoridades en la calle", "César Revilla junto a la presidenta Keiko Fujimori y autoridades durante el recorrido de madrugada en Piura, 28 de noviembre de 2026"),
+    ("03-madrugada-supervision-calle-inundada.jpg", "Supervisión en una calle inundada", "Supervisión de madrugada en una calle inundada de Piura, 28 de noviembre de 2026"),
+    ("04-dialogo-con-vecinos-zona-inundada.jpg", "Diálogo con vecinos", f"César Revilla conversa con vecinos en {_z28}"),
+    ("05-motobomba-drenando-asentamiento.jpg", "Motobomba drenando el agua", f"Motobomba drenando el agua acumulada en {_z28}"),
+    ("06-motobomba-y-vecinos.jpg", "Motobomba y vecinos", f"Vecinos junto a una motobomba instalada en {_z28}"),
+    ("07-motobomba-de-cerca.jpg", "Motobomba de cerca", f"Motobomba con mangueras de succión y descarga en {_z28}"),
+    ("08-motobomba-en-funcionamiento.jpg", "Motobomba en funcionamiento", f"Motobomba en funcionamiento en {_z28}"),
+    ("09-recorrido-junto-al-agua-acumulada.jpg", "Recorrido junto al agua acumulada", f"Recorrido junto al agua de lluvia acumulada en {_z28}"),
+    ("10-vecinos-junto-al-agua-acumulada.jpg", "Vecinos junto al agua acumulada", f"Vecinos y equipo junto al agua de lluvia acumulada en {_z28}"),
+    ("11-conversacion-con-familias.jpg", "Conversación con familias", f"César Revilla conversa con familias en {_z28}"),
+    ("12-reunion-con-vecinas.jpg", "Reunión con vecinas", f"César Revilla se reúne con vecinas en {_z28}"),
+    ("13-motobomba-entre-viviendas.jpg", "Motobomba entre viviendas", f"Motobomba drenando agua entre viviendas en {_z28}"),
+    ("14-dialogo-con-vecinas-en-la-calle.jpg", "Diálogo con vecinas en la calle", f"César Revilla dialoga con vecinas en la calle en {_z28}"),
+    ("15-instalacion-de-mangueras.jpg", "Instalación de mangueras", f"Instalación de mangueras para el drenaje en {_z28}"),
+    ("16-instalacion-de-motobomba.jpg", "Instalación de una motobomba", f"César Revilla en la instalación de una motobomba en {_z28}"),
+]
 IM_VIDEOS = [  # (n, título, duración legible)
     (1, "Lluvia de noche sobre la avenida", "21 s"),
     (2, "Personas en la calle durante la lluvia", "16 s"),
@@ -1601,8 +1621,9 @@ def im_ld(include_videos=True, lista=None):
                         "contentUrl": f"{BASE}/{IM_DIR}video-{n}.mp4", "inLanguage": "es-PE"})
     return out
 SM_EXTRA = {}  # path -> xml de imágenes/videos para el sitemap
-def _sm_img(lista):
-    return "".join(f"<image:image><image:loc>{BASE}/{IM_DIR}{f}</image:loc><image:caption>{esc(cap)}</image:caption></image:image>" for f, cap, alt in lista)
+def _sm_img(lista, d=None):
+    d = d or IM_DIR
+    return "".join(f"<image:image><image:loc>{BASE}/{d}{f}</image:loc><image:caption>{esc(cap)}</image:caption></image:image>" for f, cap, alt in lista)
 def _sm_vid():
     return "".join(f"<video:video><video:thumbnail_loc>{BASE}/{IM_DIR}poster-{n}.jpg</video:thumbnail_loc><video:title>{esc(t)}</video:title>"
                    f"<video:description>{esc(t)}. Video de la noche del 27 de noviembre de 2026 durante las lluvias en Piura.</video:description>"
@@ -1616,9 +1637,10 @@ IM_NOTA = [
     "El diputado César Revilla acompaña y coordina las acciones junto al ministro de Desarrollo Agrario y Riego, Marco Antonio Vinelli Ruiz, y al ministro de Defensa, Rafael Belaunde Llosa. Entre ellas figuran la distribución de ayuda humanitaria, la organización de equipos de apoyo y la verificación del funcionamiento de los Sistemas Alternativos de Recolección y Evacuación de Agua de Lluvia (SARE), de las motobombas y de los equipos de trasvase desplegados en los puntos críticos de Piura.",
     "En Ignacio Merino, el Ejecutivo dispuso reforzar la capacidad de drenaje con equipos adicionales, mientras efectivos de las Fuerzas Armadas y de la Policía participan en el rescate y la evacuación. Revilla acompañó a los ministros en la supervisión de estos trabajos y en las coordinaciones para que las motobombas drenen con rapidez las zonas que siguen inundadas.",
 ]
-def im_galeria(lista=None):
+def im_galeria(lista=None, d=None):
+    d = d or IM_DIR
     figs = "".join(
-        f'<figure><a href="~/{IM_DIR}{f}" target="_blank" rel="noopener"><img src="~/{IM_DIR}{f}" alt="{esc(alt)}" loading="lazy" width="800" height="600"></a>'
+        f'<figure><a href="~/{d}{f}" target="_blank" rel="noopener"><img src="~/{d}{f}" alt="{esc(alt)}" loading="lazy" width="800" height="600"></a>'
         f'</figure>' for f, cap, alt in (lista or IM_FOTOS))
     return f'<div class="gallery im-gallery">{figs}</div>'
 def im_videos():
@@ -1741,10 +1763,13 @@ GAL_FAQ = [
     ("¿Se actualiza?", "Sí. Se agregan nuevas fotos y videos a medida que haya actividades. Para datos oficiales usa la página de El Niño con datos del Senamhi."),
 ]
 add("galeria-fenomeno-el-nino.html", "Galería del Fenómeno El Niño en Piura: fotos y videos",
-    "Fotos y videos de las lluvias del Fenómeno El Niño en Piura, con la respuesta del 27 de noviembre de 2026 en Ignacio Merino y los videos de César Revilla.",
+    "Fotos y videos de las lluvias del Fenómeno El Niño en Piura: Ignacio Merino (27 de noviembre de 2026), motobombas en Veintiséis de Octubre y Castilla (28 de noviembre) y los videos de César Revilla.",
     f"""<section class="block"><div class="wrap">
-<p class="resumen"><strong>En breve:</strong> fotos y videos de la emergencia por las lluvias del Fenómeno El Niño en Piura, con fecha y descripción. Incluye la noche del 27 de noviembre de 2026 en la urbanización Ignacio Merino y los videos que César Revilla publicó en la emergencia.</p>
+<p class="resumen"><strong>En breve:</strong> fotos y videos de la emergencia por las lluvias del Fenómeno El Niño en Piura, con fecha y descripción. Incluye la noche del 27 de noviembre de 2026 en la urbanización Ignacio Merino, la jornada del 28 de noviembre con motobombas en Veintiséis de Octubre y Castilla, y los videos que César Revilla publicó en la emergencia.</p>
 <p class="rep-cta"><a class="btn" href="~/fenomeno-el-nino-2026-2027.html">Datos del Senamhi en vivo</a> <a class="btn ghost" href="~/reporta-lluvias.html">Reporta tu problema</a> <a class="btn ghost" href="~/revilla-en-el-fen.html#ignacio-merino">Leer la nota del 27 de noviembre</a></p>
+<h2 id="fotos-28-noviembre">Fotos: 28 de noviembre, motobombas en Veintiséis de Octubre y Castilla</h2>
+<p>Desde la madrugada, César Revilla acompañó a la presidenta Keiko Fujimori en su llegada a Piura. Durante el día, según publicó, se gestionó y trasladó motobombas al asentamiento humano Armando Villanueva del Campo y a Villa la Luna, en Veintiséis de Octubre, y a El Indio, en Castilla. <a href="https://www.facebook.com/reel/1841439950389211" target="_blank" rel="noopener">Ver el video en Facebook</a>.</p>
+{im_galeria(IM28_FOTOS, IM28_DIR)}
 <h2>Fotos: noche del 27 de noviembre, Ignacio Merino</h2>
 {im_galeria(IM_FOTOS_TODAS)}
 <h2>Videos: noche del 27 de noviembre</h2>
@@ -1755,14 +1780,17 @@ add("galeria-fenomeno-el-nino.html", "Galería del Fenómeno El Niño en Piura: 
 </div>
 <h2>Preguntas frecuentes</h2>
 {''.join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in GAL_FAQ)}
-<p class="upd">Fotos y videos de la noche del 27 de noviembre de 2026. Los videos de Facebook se muestran incrustados desde las cuentas de César Revilla.</p>
+<p class="upd">Fotos del 27 y 28 de noviembre de 2026. Los videos de Facebook se muestran incrustados desde las cuentas de César Revilla.</p>
 </div></section>""",
     h1="Galería del Fenómeno El Niño en Piura: fotos y videos",
     lead="Las lluvias y la respuesta a la emergencia, en imágenes y con fecha.",
-    crumbs=[("Galería El Niño", "galeria-fenomeno-el-nino.html")], brand=False, date="2026-11-27",
-    ld_extra=im_ld(True, IM_FOTOS_TODAS) + [{"@context": "https://schema.org", "@type": "FAQPage",
+    crumbs=[("Galería El Niño", "galeria-fenomeno-el-nino.html")], brand=False, date="2026-11-28",
+    ld_extra=im_ld(True, IM_FOTOS_TODAS) + [{"@context": "https://schema.org", "@type": "ImageGallery",
+               "name": "Fotos del 28 de noviembre de 2026: motobombas en Veintiséis de Octubre y Castilla, Piura", "dateCreated": "2026-11-28", "inLanguage": "es-PE",
+               "image": [{"@type": "ImageObject", "contentUrl": f"{BASE}/{IM28_DIR}{f}", "url": f"{BASE}/{IM28_DIR}{f}", "name": cap, "description": alt,
+                          "uploadDate": "2026-11-28", "encodingFormat": "image/jpeg"} for f, cap, alt in IM28_FOTOS]}] + [{"@context": "https://schema.org", "@type": "FAQPage",
                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in GAL_FAQ]}])
-SM_EXTRA["galeria-fenomeno-el-nino.html"] = _sm_img(IM_FOTOS_TODAS) + _sm_vid()
+SM_EXTRA["galeria-fenomeno-el-nino.html"] = _sm_img(IM28_FOTOS, IM28_DIR) + _sm_img(IM_FOTOS_TODAS) + _sm_vid()
 
 # ============ REPORTA TU PROBLEMA POR LAS LLUVIAS ============
 REPORTE_WA_B64 = "NTE5NDE2MDg3MzE="   # número que recibe los reportes, en base64 (no va en texto plano en la página)

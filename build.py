@@ -1671,6 +1671,12 @@ IM_SEC = f"""<h2 id="ignacio-merino">27 de noviembre: respuesta a las lluvias en
 
 # ============ REVILLA EN EL FEN (galería de videos y fotos) ============
 FEN_ITEMS = [  # más nuevo primero; cada ítem: fecha ISO, fecha legible, título, texto de César, fuente (url), etiqueta de fuente, nota Explica
+    dict(iso="2026-11-29", fecha="29 de noviembre de 2026",
+         lugar="Piura", titulo="Entrega de alimentos a familias damnificadas junto a la empresa privada",
+         cita="Acompañamos a la empresa privada que donó alimentos para las familias damnificadas y, junto a nuestro equipo, también pusimos manos a la obra en la preparación y entrega de la comida. Y no nos olvidamos de nadie: ayudamos a alimentar a personas y también a nuestros animalitos afectados por las lluvias. Ese es el verdadero trabajo: estar donde más nos necesitan, ayudando de verdad y siempre desde la cancha.",
+         fb="https://www.facebook.com/reel/1462082519452707",
+         resumen="César Revilla publicó que acompañó a una empresa privada que donó alimentos para las familias damnificadas por las lluvias y que su equipo participó en la preparación y entrega de la comida, incluida la alimentación de animales afectados.",
+         explica=None),
     dict(iso="2026-11-28", fecha="28 de noviembre de 2026",
          lugar="Veintiséis de Octubre y Castilla, Piura", titulo="Motobombas para Armando Villanueva del Campo, Villa la Luna y El Indio",
          cita="¡Piura, no estás sola! Desde la madrugada recibimos y acompañamos a nuestra presidenta Keiko Fujimori, quien llegó a Piura para atender personalmente esta emergencia. Asimismo, hemos logrado gestionar y trasladar motobombas al asentamiento humano Armando Villanueva del Campo, Villa la Luna en Veintiséis de Octubre, y a otras zonas afectadas, como el Indio, del distrito de Castilla. En estos momentos difíciles, la solidaridad debe convertirse en acción. Seguiremos trabajando y recorriendo las zonas afectadas para llevar ayuda a quienes más lo necesitan. Estamos para servir, estamos para ayudar y estamos con nuestra gente. ¡Fuerza, Piura!",

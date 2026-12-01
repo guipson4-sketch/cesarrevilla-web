@@ -1671,6 +1671,12 @@ IM_SEC = f"""<h2 id="ignacio-merino">27 de noviembre: respuesta a las lluvias en
 
 # ============ REVILLA EN EL FEN (galería de videos y fotos) ============
 FEN_ITEMS = [  # más nuevo primero; cada ítem: fecha ISO, fecha legible, título, texto de César, fuente (url), etiqueta de fuente, nota Explica
+    dict(iso="2026-12-01", fecha="1 de diciembre de 2026",
+         lugar="Piura", titulo="Drenaje de zonas inundadas y apoyo a familias damnificadas: la emergencia no termina",
+         cita="Pasaron algunos días desde las fuertes lluvias, pero seguimos ahí, donde más nos necesitan. Continuamos coordinando el drenaje de las zonas inundadas, apoyando con entrega de alimentos y acompañando a las familias afectadas y damnificadas. La emergencia no termina cuando deja de llover. Seguimos desde la cancha.",
+         fb="https://www.facebook.com/reel/1642530437891289",
+         resumen="César Revilla publicó que, pasados unos días de las fuertes lluvias, continúa coordinando el drenaje de las zonas inundadas, apoyando con entrega de alimentos y acompañando a las familias afectadas y damnificadas.",
+         explica=None),
     dict(iso="2026-11-29", fecha="29 de noviembre de 2026",
          lugar="Piura", titulo="Entrega de alimentos a familias damnificadas junto a la empresa privada",
          cita="Acompañamos a la empresa privada que donó alimentos para las familias damnificadas y, junto a nuestro equipo, también pusimos manos a la obra en la preparación y entrega de la comida. Y no nos olvidamos de nadie: ayudamos a alimentar a personas y también a nuestros animalitos afectados por las lluvias. Ese es el verdadero trabajo: estar donde más nos necesitan, ayudando de verdad y siempre desde la cancha.",

@@ -925,7 +925,7 @@ TEMA_IMG = {  # imagen referencial por tema (foto ya publicada en el sitio)
     "presupuesto-regional": "Sala del Pleno del Congreso de la República",
     "lluvias-y-drenaje": "Instalación de una motobomba para drenar el agua acumulada en Piura",
     "economia-y-empleo": "César Revilla interviniendo en el Congreso",
-    "seguridad-ciudadana": "Parada militar del 28 de julio de 2026",
+    "seguridad-ciudadana": "César Revilla en una mesa de trabajo con funcionarios durante una semana de representación",
     "agua-y-agro": "Revisión de un plano de obras hidráulicas en Piura",
     "educacion": "César Revilla en la juramentación de diputados 2026",
 }

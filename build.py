@@ -919,8 +919,21 @@ def _asset_v(name):
         return "0"
 
 
-def card(tag, title, desc, path):
-    return (f'<div class="card">{stamp_for(path)}<span class="tag">{esc(tag)}</span><h3><a href="~/{path}">{esc(title)}</a></h3>'
+TEMA_IMG = {  # imagen referencial por tema (foto ya publicada en el sitio)
+    "reconstruccion": "Equipo de la ANIN en Piura con proyectos de reconstrucción",
+    "salud": "César Revilla en el Congreso durante el proyecto de ley del personal de salud",
+    "presupuesto-regional": "Sala del Pleno del Congreso de la República",
+    "lluvias-y-drenaje": "Instalación de una motobomba para drenar el agua acumulada en Piura",
+    "economia-y-empleo": "César Revilla interviniendo en el Congreso",
+    "seguridad-ciudadana": "Parada militar del 28 de julio de 2026",
+    "agua-y-agro": "Revisión de un plano de obras hidráulicas en Piura",
+    "educacion": "César Revilla en la juramentación de diputados 2026",
+}
+
+
+def card(tag, title, desc, path, img=None, alt=""):
+    pic = (f'<img class="card-img" src="~/{img}" width="800" height="450" loading="lazy" alt="{esc(alt)}">' if img else "")
+    return (f'<div class="card{" has-img" if img else ""}">{pic}{stamp_for(path)}<span class="tag">{esc(tag)}</span><h3><a href="~/{path}">{esc(title)}</a></h3>'
             f'<p>{esc(desc)}</p><a class="more" href="~/{path}">Leer →</a></div>')
 
 
@@ -1965,7 +1978,7 @@ for slug, t in TEMAS.items():
         crumbs=[("Gestión", "gestion.html"), (t["h1"], f"temas/{slug}.html")])
 
 # ============ GESTIÓN (hub) ============
-tema_cards = "".join(card("Tema", t["h1"], t["card"], f"temas/{s}.html") for s, t in TEMAS.items())
+tema_cards = "".join(card("Tema", t["h1"], t["card"], f"temas/{s}.html", img=f"img/temas/{s}.jpg", alt=TEMA_IMG[s]) for s, t in TEMAS.items())
 all_cards = "".join(card("Ficha", f["h1"], f["resumen"], f["path"]) for f in FICHAS if f["folder"] == "gestion")
 gestion_body = f"""<section class="block"><div class="wrap">
 <h2>Por tema</h2>

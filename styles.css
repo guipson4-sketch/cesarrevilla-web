@@ -548,3 +548,8 @@ section.alt .imp,section.alt .chart-fig,section.alt .tile{background:#fff}
 .im-home-fotos a:first-child{grid-column:1/-1}
 .im-home-fotos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
 @media (max-width:760px){.im-home-grid{grid-template-columns:1fr}}
+
+/* imagen referencial en tarjetas de tema */
+.card.has-img{padding-top:0;overflow:hidden}
+.card .card-img{display:block;width:calc(100% + 64px);max-width:none;margin:0 -32px 10px;aspect-ratio:16/9;object-fit:cover;background:var(--sand2)}
+.card.has-img::before{z-index:1}

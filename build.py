@@ -116,6 +116,7 @@ SRC = {
     "infobae1001": ("Infobae (1 de octubre de 2026)", "https://www.infobae.com/peru/2026/10/01/fuerza-popular-no-insistira-con-los-66-puntos-del-pedido-de-facultades-entendemos-que-ese-es-el-consenso/"),
     "canaln1001": ("Canal N (1 de octubre de 2026)", "https://canaln.pe/actualidad/cesar-revilla-hay-parte-juntos-peru-que-busca-generar-caos-y-enfrentamiento-n495386"),
     "fbpagina": ("Página oficial de César Revilla en Facebook", "https://www.facebook.com/profile.php?id=100063771796817"),
+    "fb1202": ("Publicación oficial de César Revilla en Facebook (2 de diciembre de 2026)", "https://www.facebook.com/story.php?story_fbid=1774165391385837&id=100063771796817"),
     "fb1118": ("Publicación oficial de César Revilla en Facebook (18 de noviembre de 2026)", "https://www.facebook.com/story.php?story_fbid=1755730106562699&id=100063771796817"),
     "congreso1014": ("Congreso de la República (14 de octubre de 2026)", "https://comunicaciones.congreso.gob.pe/noticias/diputados-de-fuerza-popular-atienden-demandas-de-infraestructura-prevencion-de-riesgos-y-presupuesto-para-hospitales/"),
 }
@@ -485,9 +486,9 @@ FICHAS = [
          paras=["El 2 de diciembre de 2026, el equipo del diputado César Revilla participó en una visita de campo en el asentamiento humano (A.H.) Las Lomas de Piura, junto con la presidenta del A.H., María Milagros Peña Jiménez, vecinos y representantes de ENOSA.",
                 "Se evaluó el pedido de los vecinos de reubicar el punto de factibilidad eléctrica, hoy en San Pablo, a un punto más cercano: Las Colinas de San Fernando. Según el reporte del equipo, se concluyó que sí es factible.",
                 "Durante la verificación se comprobó que en la zona hay tendido eléctrico y muretes de luz. Corresponde ahora avanzar con las gestiones técnicas y administrativas; el afiche difundido por el equipo anuncia que pronto habrá luz provisional para el A.H.",
-                "La información proviene del reporte de campo del equipo de César Revilla. Esta página no indica fecha de instalación, porque aún no se ha comunicado."],
+                "La información proviene del reporte de campo del equipo de César Revilla y de su publicación del 2 de diciembre en Facebook. Esta página no indica fecha de instalación, porque aún no se ha comunicado."],
          extra='<figure class="im-afiche"><img src="~/img/lomas-2dic/afiche-luz-provisional-las-lomas.jpg" width="879" height="1095" loading="lazy" alt="Afiche del equipo de César Revilla: Pronto luz provisional para el A.H. Las Lomas de Piura, con fotos de la visita de campo junto a vecinos"><figcaption>Afiche del equipo «Desde la Cancha» sobre la visita al A.H. Las Lomas de Piura.</figcaption></figure>',
-         keys=["fbpagina"], pend="Agregar la comunicación oficial de ENOSA o del Gobierno Regional, el código del expediente y la fecha prevista de instalación cuando existan."),
+         keys=["fb1202"], pend="Agregar la comunicación oficial de ENOSA o del Gobierno Regional, el código del expediente y la fecha prevista de instalación cuando existan."),
 ]
 for f in FICHAS:
     f.setdefault("folder", "gestion")
@@ -1697,6 +1698,12 @@ IM_SEC = f"""<h2 id="ignacio-merino">27 de noviembre: respuesta a las lluvias en
 
 # ============ REVILLA EN EL FEN (galería de videos y fotos) ============
 FEN_ITEMS = [  # más nuevo primero; cada ítem: fecha ISO, fecha legible, título, texto de César, fuente (url), etiqueta de fuente, nota Explica
+    dict(iso="2026-12-02", fecha="2 de diciembre de 2026, 6:30 p. m.",
+         lugar="A.H. Las Lomas de Piura", titulo="Visita de campo con ENOSA: pronto luz provisional para el A.H. Las Lomas de Piura",
+         cita="¡Pronto luz provisional para el A.H. Las Lomas de Piura! Junto a vecinos y ENOSA verificamos en campo que sí es factible acercar el punto de conexión eléctrica. Ya hay tendido y muretes de luz; vamos con las gestiones técnicas y administrativas. Seguimos desde la cancha.",
+         fb="https://www.facebook.com/story.php?story_fbid=1774165391385837&id=100063771796817",
+         resumen="César Revilla publicó que, junto a vecinos y ENOSA, verificó en campo que es factible acercar el punto de conexión eléctrica al A.H. Las Lomas de Piura, donde ya hay tendido y muretes de luz; siguen las gestiones técnicas y administrativas.",
+         explica="gestion/las-lomas-de-piura-luz-provisional-enosa.html"),
     dict(iso="2026-12-01", fecha="1 de diciembre de 2026",
          lugar="Piura", titulo="Drenaje de zonas inundadas y apoyo a familias damnificadas: la emergencia no termina",
          cita="Pasaron algunos días desde las fuertes lluvias, pero seguimos ahí, donde más nos necesitan. Continuamos coordinando el drenaje de las zonas inundadas, apoyando con entrega de alimentos y acompañando a las familias afectadas y damnificadas. La emergencia no termina cuando deja de llover. Seguimos desde la cancha.",
@@ -1741,7 +1748,14 @@ FEN_FAQ = [
 def _fen_item(it, n, total):
     href = it["fb"]
     q = href.replace(":", "%3A").replace("/", "%2F")
-    media = f'''<div class="fen-video"><iframe src="https://www.facebook.com/plugins/video.php?height=640&amp;href={q}%2F&amp;show_text=false&amp;width=360&amp;t=0" title="Video de César Revilla: {it['titulo']}" width="360" height="640" loading="lazy" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>'''
+    if "story.php" in href:
+        from urllib.parse import quote as _quote
+        src_fb = "https://www.facebook.com/plugins/post.php?href=" + _quote(href, safe="") + "&amp;show_text=true&amp;width=340"
+        tit_fb = "Publicación de César Revilla"
+    else:
+        src_fb = f"https://www.facebook.com/plugins/video.php?height=640&amp;href={q}%2F&amp;show_text=false&amp;width=360&amp;t=0"
+        tit_fb = "Video de César Revilla"
+    media = f'''<div class="fen-video"><iframe src="{src_fb}" title="{tit_fb}: {it['titulo']}" width="360" height="640" loading="lazy" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>'''
     badge = '<span class="fen-badge">Última parada</span>' if n == 0 else ''
     if it.get("explica"):
         mas = f'<a class="more" href="~/{it["explica"]}">Ver contexto y fuentes →</a>'

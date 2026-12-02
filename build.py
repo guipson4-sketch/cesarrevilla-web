@@ -115,6 +115,7 @@ SRC = {
     "reto": ("Canal N (26 de julio de 2026)", "https://canaln.pe/actualidad/oscar-reto-otero-elegido-presidente-camara-diputados-n493694"),
     "infobae1001": ("Infobae (1 de octubre de 2026)", "https://www.infobae.com/peru/2026/10/01/fuerza-popular-no-insistira-con-los-66-puntos-del-pedido-de-facultades-entendemos-que-ese-es-el-consenso/"),
     "canaln1001": ("Canal N (1 de octubre de 2026)", "https://canaln.pe/actualidad/cesar-revilla-hay-parte-juntos-peru-que-busca-generar-caos-y-enfrentamiento-n495386"),
+    "fbpagina": ("Página oficial de César Revilla en Facebook", "https://www.facebook.com/profile.php?id=100063771796817"),
     "fb1118": ("Publicación oficial de César Revilla en Facebook (18 de noviembre de 2026)", "https://www.facebook.com/story.php?story_fbid=1755730106562699&id=100063771796817"),
     "congreso1014": ("Congreso de la República (14 de octubre de 2026)", "https://comunicaciones.congreso.gob.pe/noticias/diputados-de-fuerza-popular-atienden-demandas-de-infraestructura-prevencion-de-riesgos-y-presupuesto-para-hospitales/"),
 }
@@ -476,6 +477,17 @@ FICHAS = [
                 "Revilla se encontraba en el Congreso mientras se gestionaba la evacuación. «Cuando se trata de salvar una vida, no existen horarios, distancias ni trámites que puedan esperar», escribió.",
                 "Revilla conoce de cerca el hospital: según su hoja de vida declarada al JNE, fue director del Hospital de Sullana entre 2015 y 2016. Por respeto a la menor y a su familia, esta ficha no publica sus datos personales."],
          keys=["fb1118", "eclara"], pend="Agregar la nota oficial del SAMU, el Minsa o el Hospital de Sullana cuando se publique, y una foto autorizada."),
+    dict(slug="las-lomas-de-piura-luz-provisional-enosa", tema=None, hecho="2 de diciembre de 2026", iso="2026-12-02", pub="2026-12-02",
+         h1="Las Lomas de Piura: visita de campo con ENOSA para llevar luz provisional",
+         seo="Luz provisional en Las Lomas de Piura",
+         desc="El 2 de diciembre de 2026, el equipo de César Revilla visitó el A.H. Las Lomas de Piura con vecinos y ENOSA: es factible acercar la factibilidad eléctrica.",
+         resumen="En una visita de campo con vecinos y ENOSA se concluyó que es factible acercar el punto de factibilidad eléctrica del A.H. Las Lomas de Piura; siguen las gestiones técnicas y administrativas.",
+         paras=["El 2 de diciembre de 2026, el equipo del diputado César Revilla participó en una visita de campo en el asentamiento humano (A.H.) Las Lomas de Piura, junto con la presidenta del A.H., María Milagros Peña Jiménez, vecinos y representantes de ENOSA.",
+                "Se evaluó el pedido de los vecinos de reubicar el punto de factibilidad eléctrica, hoy en San Pablo, a un punto más cercano: Las Colinas de San Fernando. Según el reporte del equipo, se concluyó que sí es factible.",
+                "Durante la verificación se comprobó que en la zona hay tendido eléctrico y muretes de luz. Corresponde ahora avanzar con las gestiones técnicas y administrativas; el afiche difundido por el equipo anuncia que pronto habrá luz provisional para el A.H.",
+                "La información proviene del reporte de campo del equipo de César Revilla. Esta página no indica fecha de instalación, porque aún no se ha comunicado."],
+         extra='<figure class="im-afiche"><img src="~/img/lomas-2dic/afiche-luz-provisional-las-lomas.jpg" width="879" height="1095" loading="lazy" alt="Afiche del equipo de César Revilla: Pronto luz provisional para el A.H. Las Lomas de Piura, con fotos de la visita de campo junto a vecinos"><figcaption>Afiche del equipo «Desde la Cancha» sobre la visita al A.H. Las Lomas de Piura.</figcaption></figure>',
+         keys=["fbpagina"], pend="Agregar la comunicación oficial de ENOSA o del Gobierno Regional, el código del expediente y la fecha prevista de instalación cuando existan."),
 ]
 for f in FICHAS:
     f.setdefault("folder", "gestion")
@@ -756,7 +768,7 @@ PROVS = {
 }
 # Una provincia pasa a indexable cuando tiene fichas. Ej.: PROV_FICHAS["sullana"] = ["slug-ficha", ...]
 PROV_FICHAS = {"provincia-de-piura": ["drenaje-pluvial-piura-fenomeno-el-nino", "km-980-sesion-descentralizada-reconstruccion", "comision-economia-sesion-descentralizada-piura", "crimen-organizado-sesion-descentralizada-piura-2025",
-                                     "reconstruccion-audiencia-alcaldes-piura-2022", "el-nino-2026-credito-suplementario-piura", "puente-carnero-descolmatacion-tambogrande-las-lomas"],
+                                     "reconstruccion-audiencia-alcaldes-piura-2022", "el-nino-2026-credito-suplementario-piura", "puente-carnero-descolmatacion-tambogrande-las-lomas", "las-lomas-de-piura-luz-provisional-enosa"],
                "huancabamba": ["universidad-nacional-de-huancabamba-ley-32162"],
                "sechura": ["represa-tapa-de-cuy-sechura"],
                "sullana": ["sullana-evacuacion-aerea-nina-insn-san-borja"]}

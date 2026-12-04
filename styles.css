@@ -553,3 +553,6 @@ section.alt .imp,section.alt .chart-fig,section.alt .tile{background:#fff}
 .card.has-img{padding-top:0;overflow:hidden}
 .card .card-img{display:block;width:calc(100% + 64px);max-width:none;margin:0 -32px 10px;aspect-ratio:16/9;object-fit:cover;background:var(--sand2)}
 .card.has-img::before{z-index:1}
+
+.gallery.flyers img{aspect-ratio:4/5;object-fit:cover}
+.gallery.flyers figcaption{font-size:.85rem;padding:8px 10px;color:var(--ink-2,#444)}

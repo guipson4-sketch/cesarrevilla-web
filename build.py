@@ -1717,7 +1717,19 @@ IM_SEC = f"""<h2 id="ignacio-merino">27 de noviembre: respuesta a las lluvias en
 """
 
 # ============ REVILLA EN EL FEN (galería de videos y fotos) ============
-FEN_ITEMS = [  # más nuevo primero; cada ítem: fecha ISO, fecha legible, título, texto de César, fuente (url), etiqueta de fuente, nota Explica
+FEN_ITEMS = [  # más nuevo primero; cada ítem: fecha ISO, fecha legible, título, texto de César, fuente (fb = Facebook, tt = id de TikTok), nota Explica
+    dict(iso="2026-12-06", fecha="6 de diciembre de 2026",
+         lugar="Los Pinos del Norte, Veintiséis de Octubre", titulo="Motobombas en Los Pinos del Norte y llamado a voluntarios",
+         cita="Aún la emergencia no acaba y seguimos apoyando. Por eso hoy volvimos a Los Pinos del Norte, en Veintiséis de Octubre, para ayudar con motobombas y seguir sacando el agua de las zonas afectadas. Pero solos no alcanza. Necesitamos que además del Ministerio de Defensa, Vivienda y la empresa privada, se sumen voluntarios. Cada apoyo cuenta y cada minuto también.",
+         tt="7716277358835043590",
+         resumen="César Revilla publicó que volvió a Los Pinos del Norte, en Veintiséis de Octubre, para apoyar con motobombas en la evacuación del agua, y pidió que se sumen voluntarios al trabajo del Ministerio de Defensa, Vivienda y la empresa privada.",
+         explica=None),
+    dict(iso="2026-12-05", fecha="5 de diciembre de 2026, madrugada",
+         lugar="Zonas críticas de Piura", titulo="Madrugada del 5 de diciembre: recorrido con el ministro de Defensa",
+         cita="Desde ayer y durante toda la madrugada, hasta el amanecer, hemos estado en las zonas más afectadas por las lluvias en Piura, gestionando ayuda y acompañando a las familias que más lo necesitan. Junto al ministro de Defensa, recorrimos los puntos críticos y coordinamos acciones para responder rápido, porque en una emergencia cada minuto cuenta.",
+         tt="7715908370066115846",
+         resumen="César Revilla publicó que pasó la madrugada del 5 de diciembre, hasta el amanecer, en las zonas más afectadas por las lluvias, junto al ministro de Defensa, recorriendo puntos críticos con Fuerzas Armadas, motobombas y un vehículo anfibio de la Marina.",
+         explica=None),
     dict(iso="2026-12-02", fecha="2 de diciembre de 2026, 6:30 p. m.",
          lugar="A.H. Las Lomas de Piura", titulo="Visita de campo con ENOSA: pronto luz provisional para el A.H. Las Lomas de Piura",
          cita="¡Pronto luz provisional para el A.H. Las Lomas de Piura! Junto a vecinos y ENOSA verificamos en campo que sí es factible acercar el punto de conexión eléctrica. Ya hay tendido y muretes de luz; vamos con las gestiones técnicas y administrativas. Seguimos desde la cancha.",
@@ -1765,22 +1777,28 @@ FEN_FAQ = [
     ("¿De dónde salen los videos y fotos de esta página?", "De las cuentas oficiales de César Revilla y, en el caso de la noche del 27 de noviembre, de las fotos y videos que acompañan la nota informativa. Cada uno indica su fecha y, cuando existe, enlaza a la publicación original. Cuando hay notas de prensa o comunicados oficiales sobre la actividad, se enlazan aparte."),
     ("¿Esta página afirma que César Revilla logró obras o ayuda?", "No. Solo muestra lo que él publicó y lo que dicen las fuentes citadas. Los resultados se agregan únicamente cuando hay un documento o una nota que los respalde."),
 ]
+def _tt_url(it): return f"https://www.tiktok.com/@cesarrevillav/video/{it['tt']}"
 def _fen_item(it, n, total):
-    href = it["fb"]
-    q = href.replace(":", "%3A").replace("/", "%2F")
-    if "story.php" in href:
-        from urllib.parse import quote as _quote
-        src_fb = "https://www.facebook.com/plugins/post.php?href=" + _quote(href, safe="") + "&amp;show_text=true&amp;width=340"
-        tit_fb = "Publicación de César Revilla"
+    if it.get("tt"):
+        href, red = _tt_url(it), "TikTok"
+        media = f'''<div class="fen-video"><iframe src="https://www.tiktok.com/player/v1/{it['tt']}?description=0&amp;music_info=0&amp;rel=0" title="Video de César Revilla en TikTok: {it['titulo']}" width="360" height="640" loading="lazy" style="border:none;overflow:hidden" allowfullscreen="true" allow="encrypted-media; fullscreen; picture-in-picture; web-share"></iframe></div>'''
     else:
-        src_fb = f"https://www.facebook.com/plugins/video.php?height=640&amp;href={q}%2F&amp;show_text=false&amp;width=360&amp;t=0"
-        tit_fb = "Video de César Revilla"
-    media = f'''<div class="fen-video"><iframe src="{src_fb}" title="{tit_fb}: {it['titulo']}" width="360" height="640" loading="lazy" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>'''
+        red = "Facebook"
+        href = it["fb"]
+        q = href.replace(":", "%3A").replace("/", "%2F")
+        if "story.php" in href:
+            from urllib.parse import quote as _quote
+            src_fb = "https://www.facebook.com/plugins/post.php?href=" + _quote(href, safe="") + "&amp;show_text=true&amp;width=340"
+            tit_fb = "Publicación de César Revilla"
+        else:
+            src_fb = f"https://www.facebook.com/plugins/video.php?height=640&amp;href={q}%2F&amp;show_text=false&amp;width=360&amp;t=0"
+            tit_fb = "Video de César Revilla"
+        media = f'''<div class="fen-video"><iframe src="{src_fb}" title="{tit_fb}: {it['titulo']}" width="360" height="640" loading="lazy" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>'''
     badge = '<span class="fen-badge">Última parada</span>' if n == 0 else ''
     if it.get("explica"):
         mas = f'<a class="more" href="~/{it["explica"]}">Ver contexto y fuentes →</a>'
     else:
-        mas = f'<a class="more" href="{href}" rel="noopener" target="_blank">Ver en Facebook →</a>'
+        mas = f'<a class="more" href="{href}" rel="noopener" target="_blank">Ver en {red} →</a>'
     return f"""<article class="card fen-card">
 {media}
 <span class="tag">{it['lugar']}</span> {badge}
@@ -1821,11 +1839,11 @@ add("revilla-en-el-fen.html", "Revilla en el FEN: fotos y videos de las lluvias 
 <p><a class="btn" href="~/galeria-fenomeno-el-nino.html">Ver la galería completa del Fenómeno El Niño</a></p>
 <h2>Preguntas frecuentes</h2>
 {''.join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FEN_FAQ)}
-<p class="upd">Los videos pertenecen a las cuentas de César Revilla y se muestran incrustados desde Facebook. Actualizado el 27 de noviembre de 2026.</p>
+<p class="upd">Los videos pertenecen a las cuentas de César Revilla y se muestran incrustados desde Facebook y TikTok. Actualizado el 6 de diciembre de 2026.</p>
 </div></section>""",
     h1="Revilla en el FEN: videos y fotos desde las zonas afectadas por las lluvias",
     lead="Sus visitas y gestiones ante el Fenómeno El Niño en Piura, con fecha y fuente.",
-    crumbs=[("Revilla en el FEN", "revilla-en-el-fen.html")], brand=False, date="2026-11-27",
+    crumbs=[("Revilla en el FEN", "revilla-en-el-fen.html")], brand=False, date="2026-12-06",
     ld_extra=im_ld(False) + [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": IM_TITULO, "description": IM_BAJADA,
                "datePublished": "2026-11-27", "dateModified": "2026-11-27", "inLanguage": "es-PE",
                "image": [f"{BASE}/{IM_DIR}{IM_FOTOS[0][0]}"], "mainEntityOfPage": f"{BASE}/revilla-en-el-fen",
@@ -1860,11 +1878,11 @@ add("galeria-fenomeno-el-nino.html", "Galería del Fenómeno El Niño en Piura: 
 </div>
 <h2>Preguntas frecuentes</h2>
 {''.join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in GAL_FAQ)}
-<p class="upd">Fotos y videos del 27 y 28 de noviembre de 2026. Los videos de Facebook se muestran incrustados desde las cuentas de César Revilla.</p>
+<p class="upd">Fotos y videos del 27 y 28 de noviembre de 2026. Los videos de Facebook y TikTok se muestran incrustados desde las cuentas de César Revilla. Actualizado el 6 de diciembre de 2026.</p>
 </div></section>""",
     h1="Galería del Fenómeno El Niño en Piura: fotos y videos",
     lead="Las lluvias y la respuesta a la emergencia, en imágenes y con fecha.",
-    crumbs=[("Galería El Niño", "galeria-fenomeno-el-nino.html")], brand=False, date="2026-11-28",
+    crumbs=[("Galería El Niño", "galeria-fenomeno-el-nino.html")], brand=False, date="2026-12-06",
     ld_extra=im_ld(True, IM_FOTOS_TODAS) + [{"@context": "https://schema.org", "@type": "ImageGallery",
                "name": "Fotos del 28 de noviembre de 2026: motobombas en Veintiséis de Octubre y Castilla, Piura", "dateCreated": "2026-11-28", "inLanguage": "es-PE",
                "image": [{"@type": "ImageObject", "contentUrl": f"{BASE}/{IM28_DIR}{f}", "url": f"{BASE}/{IM28_DIR}{f}", "name": cap, "description": alt,

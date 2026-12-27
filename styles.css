@@ -556,3 +556,17 @@ section.alt .imp,section.alt .chart-fig,section.alt .tile{background:#fff}
 
 .gallery.flyers img{aspect-ratio:4/5;object-fit:cover}
 .gallery.flyers figcaption{font-size:.85rem;padding:8px 10px;color:var(--ink-2,#444)}
+/* Ventana emergente Bono FEN */
+.pop-bg{position:fixed;inset:0;z-index:9999;background:rgba(10,31,51,.62);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s}
+.pop-bg.on{opacity:1}
+.pop{position:relative;background:#fff;color:var(--navy3);max-width:420px;width:100%;border-radius:16px;padding:30px 26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.35);border-top:6px solid var(--orange);transform:translateY(14px) scale(.97);transition:transform .25s;text-align:center}
+.pop-bg.on .pop{transform:none}
+.pop-x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;font-size:28px;line-height:1;color:var(--navy2);cursor:pointer;border-radius:50%}
+.pop-x:hover,.pop-x:focus-visible{background:var(--sand)}
+.pop-tag{margin:0 0 6px;padding:0 34px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-t);font-weight:700}
+.pop h2{margin:0 0 10px;font-size:1.7rem;line-height:1.15;color:var(--navy)}
+.pop h2 span{color:var(--orange)}
+.pop p{margin:0 0 18px;font-size:1rem;line-height:1.45}
+.pop .pop-go{display:block;background:var(--orange);color:var(--navy3);border-color:var(--orange);font-weight:700;padding:14px 18px;border-radius:10px;text-decoration:none}
+.pop .pop-more{display:inline-block;margin-top:12px;font-size:.95rem;color:var(--navy2);text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.pop-bg,.pop{transition:none}}

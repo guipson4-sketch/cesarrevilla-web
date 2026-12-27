@@ -129,6 +129,12 @@ SRC = {
     "fb1202": ("Publicación oficial de César Revilla en Facebook (2 de diciembre de 2026)", "https://www.facebook.com/story.php?story_fbid=1774165391385837&id=100063771796817"),
     "fb1118": ("Publicación oficial de César Revilla en Facebook (18 de noviembre de 2026)", "https://www.facebook.com/story.php?story_fbid=1755730106562699&id=100063771796817"),
     "congreso1014": ("Congreso de la República (14 de octubre de 2026)", "https://comunicaciones.congreso.gob.pe/noticias/diputados-de-fuerza-popular-atienden-demandas-de-infraestructura-prevencion-de-riesgos-y-presupuesto-para-hospitales/"),
+    "bonofen-oficial": ("MIDIS · Pensión 65: plataforma oficial del Bono Extraordinario FEN", "https://bonoextraordinariofen.gob.pe/"),
+    "bonofen-du021": ("LP Derecho (7 de diciembre de 2026): Decreto de Urgencia 021-2026, Bono Extraordinario FEN de S/ 200", "https://lpderecho.pe/aprueban-bono-extraordinario-de-s-200-a-personas-en-situacion-de-pobreza-ante-el-fenomeno-el-nino-decreto-de-urgencia-21-2026/"),
+    "bonofen-peruano": ("El Peruano (25 de diciembre de 2026): Midis habilita plataforma digital del Bono Extraordinario FEN", "https://elperuano.pe/noticia/311864-midis-habilita-plataforma-digital"),
+    "bonofen-gestion": ("Gestión (24 de diciembre de 2026): consulta con DNI del Bono FEN de S/ 200", "https://gestion.pe/mix/respuestas/link-oficial-del-bono-fen-de-s200-consulta-con-dni-si-eres-beneficiario-cuando-pagan-y-donde-cobrar-el-subsidio-del-midis-nnda-nnrt-noticia/"),
+    "bonofen-america": ("América TV: Bono de S/ 200, consulta con tu DNI si eres beneficiario", "https://www.americatv.com.pe/noticias/actualidad/bono-s200-consulta-tu-dni-si-eres-beneficiario-n525678"),
+    "bonofen-du025": ("LP Derecho: Decreto de Urgencia 025-2026, bono de S/ 500 a familias damnificadas por El Niño", "https://lpderecho.pe/aprueban-bono-de-s-500-a-familias-damnificadas-por-lluvias-e-inundaciones-asociadas-a-el-nino-du-025-2026/"),
 }
 
 
@@ -773,6 +779,46 @@ PEND_SEMANA""",
 <p>Mira cómo siguió este camino la <a href="~/gestion/universidad-nacional-de-huancabamba-ley-32162.html">Ley 32162 de la Universidad Nacional de Huancabamba</a>, del proyecto de César Revilla, y el <a href="~/gestion/plan-hidraulico-piura-pl-7131.html">Plan Hidráulico de Piura</a>.</p>
 <p>Lee también <a href="~/guias/que-hace-un-diputado-del-peru.html">qué hace un diputado</a> y <a href="~/guias/que-hace-un-senador-del-peru.html">qué hace un senador</a>.</p>""",
          keys=["proceso", "bicam"]),
+    dict(slug="bono-fen-200-soles-consulta-dni", iso="2026-12-27",
+         h1="Bono FEN de S/ 200: cómo consultar con tu DNI si eres beneficiario",
+         seo="Bono FEN de S/ 200: consulta con tu DNI",
+         desc="Consulta con tu DNI si recibes el Bono Extraordinario FEN de S/ 200: enlace oficial, requisitos, quiénes no lo reciben, cómo se cobra y el caso de Piura.",
+         resumen="El MIDIS, a través de Pensión 65, habilitó el 24 de diciembre de 2026 la consulta oficial del Bono Extraordinario FEN de S/ 200 en bonoextraordinariofen.gob.pe.",
+         card="Enlace oficial, requisitos y cómo cobrar.",
+         html="""<p class="rep-cta"><a class="btn" href="https://bonoextraordinariofen.gob.pe/" rel="noopener" target="_blank">Consultar en la plataforma oficial</a></p>
+<h2>Cómo consultar si recibes el bono</h2>
+<ol class="clean">
+<li><strong>Entra a la plataforma oficial.</strong> Ingresa a bonoextraordinariofen.gob.pe y elige la opción «Conoce si recibirás el bono».</li>
+<li><strong>Escribe tu DNI.</strong> El sistema te pide el número de DNI y un dato adicional elegido al azar: fecha de nacimiento, fecha de emisión o fecha de caducidad del DNI.</li>
+<li><strong>Haz clic en Consultar.</strong> La plataforma te indica en el momento si tienes asignado el Bono Extraordinario FEN.</li>
+</ol>
+<p class="upd">La consulta es gratuita y no requiere trámites. Desconfía de páginas o mensajes que pidan pagos o claves: la única dirección oficial termina en gob.pe.</p>
+<h2>Qué es el Bono Extraordinario FEN</h2>
+<p>Es un pago único de S/ 200 por persona, creado por el Decreto de Urgencia 021-2026 ante el Fenómeno El Niño 2026–2027. Lo entrega el programa Pensión 65 del Ministerio de Desarrollo e Inclusión Social (MIDIS) a personas mayores de edad en situación de pobreza o pobreza extrema, según el Registro de Información Social, que viven en los 344 distritos priorizados. El Peruano informó que alcanzará a 2,561,585 personas.</p>
+<h2>El caso de Piura y Tumbes</h2>
+<p>Además de los distritos priorizados por riesgo de inundación y movimientos en masa, el decreto incluye a residentes de distritos de Piura y Tumbes donde se registraron emergencias por inundación de nivel 4 en el SINPAD entre el 1 y el 27 de noviembre de 2026.</p>
+<h2>Quiénes no reciben el bono</h2>
+<ul>
+<li>Hogares con integrantes o apoderados del programa Juntos.</li>
+<li>Usuarios de Pensión 65 o Contigo.</li>
+<li>Quienes reciben el bono del pescador artesanal 2026–2027 o la bonificación extraordinaria para pensionistas de la ONP.</li>
+<li>Hogares con autoridades electas, prefectos o subprefectos y otros funcionarios que señala el decreto.</li>
+<li>Personas con domicilio en el extranjero según Reniec.</li>
+</ul>
+<h2>Cómo y dónde se cobra</h2>
+<p>Según El Peruano, el pago se hace en cuentas del Banco de la Nación, Interbank y Yape, o en efectivo en ventanillas del Banco de la Nación, sin comisiones. El decreto da 90 días calendario para cobrar, contados desde la publicación de la resolución que aprueba la planilla de pago. Revisa las fechas en la plataforma oficial.</p>
+<h2>¿Y el bono de S/ 500 para damnificados?</h2>
+<p>Es otro beneficio: el Bono Extraordinario de Atención a las Familias Damnificadas, de S/ 500 por hogar, creado por el Decreto de Urgencia 025-2026 para familias afectadas por lluvias e inundaciones. Según el MIDIS, un hogar puede recibir los dos, porque atienden momentos distintos.</p>
+<h2>Ayuda y orientación</h2>
+<p>Puedes llamar a la línea 1813 de Pensión 65 o escribir a bono200@bonoextraordinariofen.gob.pe.</p>
+<p>Conoce el trabajo de César Revilla frente a las lluvias en <a href="~/revilla-en-el-fen.html">Revilla en el FEN</a>, revisa la <a href="~/explica/lluvias-en-piura-que-hacer-y-telefonos-de-emergencia.html">guía de lluvias en Piura</a> y los <a href="~/fenomeno-el-nino-2026-2027.html">avisos del Senamhi</a>.</p>""",
+         faq=[("¿Cuál es el enlace oficial del Bono FEN de S/ 200?", "La consulta oficial está en bonoextraordinariofen.gob.pe, plataforma del MIDIS y Pensión 65. Desde el 24 de diciembre de 2026 permite consultar con el DNI."),
+              ("¿Qué datos piden para consultar?", "El número de DNI y un dato adicional elegido al azar: fecha de nacimiento, fecha de emisión o fecha de caducidad del DNI."),
+              ("¿Cuánto es el Bono Extraordinario FEN?", "S/ 200 por persona, en un solo pago, según el Decreto de Urgencia 021-2026."),
+              ("¿Los piuranos afectados por las lluvias de noviembre pueden recibirlo?", "Sí, el decreto incluye a residentes de distritos de Piura y Tumbes registrados en el SINPAD por inundaciones de nivel 4 entre el 1 y el 27 de noviembre de 2026, salvo las exclusiones que fija la norma."),
+              ("¿Dónde se cobra?", "En cuentas del Banco de la Nación, Interbank y Yape, o en efectivo en ventanillas del Banco de la Nación, sin comisiones."),
+              ("¿Puedo recibir el bono de S/ 200 y el de S/ 500?", "Según el MIDIS, sí: el bono de S/ 500 es para familias damnificadas y el de S/ 200 es preventivo para personas en pobreza de distritos priorizados.")],
+         keys=["bonofen-oficial", "bonofen-du021", "bonofen-peruano", "bonofen-gestion", "bonofen-america", "bonofen-du025"]),
 ]
 POLITICA_SLUGS = ["como-se-crea-una-ley-en-el-peru","fuerza-popular-congreso-2026-2031", "congreso-bicameral-peru-2026-2031", "que-hace-un-diputado-del-peru",
                   "que-hace-un-senador-del-peru", "diputados-de-piura-2026-2031", "facultades-legislativas-2026-cesar-revilla"]
@@ -1226,7 +1272,7 @@ for f in FICHAS:
         h1=f["h1"], crumbs=crumbs, kind="article", date=f.get("pub", PUB), keys=f["keys"], in_feed=True,
         ld_extra=([{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in f["faq"]]}] if f.get("faq") else []) + f.get("ld", []) or None)
 
-HOWTO_SLUGS = ["como-pedir-informacion-publica-peru", "como-se-crea-una-ley-en-el-peru"]
+HOWTO_SLUGS = ["bono-fen-200-soles-consulta-dni", "como-pedir-informacion-publica-peru", "como-se-crea-una-ley-en-el-peru"]
 for g in GUIAS:
     meta = f'Guía ciudadana · Publicada el {fdate(g["iso"])}'
     others = [x for x in GUIAS if x is not g and x["slug"] in POLITICA_SLUGS][:3] or [x for x in GUIAS if x is not g][:3]
@@ -1882,6 +1928,7 @@ add("revilla-en-el-fen.html", "Revilla en el FEN: fotos y videos de las lluvias 
 </ul>
 <h2>Para entender el Fenómeno El Niño en Piura</h2>
 <div class="grid">
+{card("Guía", "Bono FEN de S/ 200: consulta con tu DNI", "Enlace oficial, requisitos y cómo cobrar.", "guias/bono-fen-200-soles-consulta-dni.html")}
 {card("Guía", "César Revilla y el Fenómeno El Niño", "Lo que ha planteado y logrado desde 2021.", "guias/cesar-revilla-fenomeno-el-nino.html")}
 {card("Tema", "Lluvias y drenaje en Piura", "Gestiones documentadas sobre drenaje pluvial.", "temas/lluvias-y-drenaje.html")}
 {card("Presupuesto", "¿Tu obra está en el Presupuesto 2027?", "Busca por distrito, obra o CUI.", "presupuesto-2027.html")}
@@ -2052,6 +2099,8 @@ NI_BODY = """<section class="block"><div class="wrap">
 <li><a href="https://www.gob.pe/institucion/senamhi/tema/reportes-hidrologicos" rel="noopener" target="_blank">Senamhi: reportes hidrológicos (ríos)</a></li>
 <li><a href="https://portal.indeci.gob.pe/" rel="noopener" target="_blank">Indeci: emergencias y recomendaciones</a></li>
 </ul>
+<h2>Bono FEN de S/ 200</h2>
+<p>Consulta con tu DNI si recibes el bono en la <a href="~/guias/bono-fen-200-soles-consulta-dni.html">guía del Bono Extraordinario FEN</a>, con el enlace oficial del MIDIS.</p>
 <h2>Qué hacer</h2>
 <p>Revisa la <a href="~/explica/lluvias-en-piura-que-hacer-y-telefonos-de-emergencia.html">guía de lluvias en Piura</a>, mira la <a href="~/galeria-fenomeno-el-nino.html">galería del Fenómeno El Niño</a>, <a href="~/reporta-lluvias.html">reporta tu problema</a> y conoce el trabajo de César Revilla en <a href="~/revilla-en-el-fen.html">Revilla en el FEN</a>.</p>
 <h2>Preguntas frecuentes</h2>

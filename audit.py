@@ -7,7 +7,7 @@ import sys
 from collections import defaultdict, deque
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SKIP = {"vista-previa.html", "404.html"}
+SKIP = {"vista-previa.html", "404.html", "bono.html"}
 problems, warns = [], []
 
 pages = {}

@@ -2744,3 +2744,11 @@ def build():
 
 if __name__ == "__main__":
     build()
+
+# Enlace corto para redes: cesarrevilla.com/bono -> guía del Bono FEN (conserva los parámetros utm)
+with open("bono.html", "w", encoding="utf-8") as _f:
+    _f.write('<!doctype html><html lang="es-PE"><head><meta charset="utf-8"><title>Bono FEN de S/ 200: consulta con tu DNI</title>'
+             '<meta name="robots" content="noindex,follow"><link rel="canonical" href="https://cesarrevilla.com/guias/bono-fen-200-soles-consulta-dni">'
+             '<meta http-equiv="refresh" content="0; url=/guias/bono-fen-200-soles-consulta-dni">'
+             '<script>location.replace("/guias/bono-fen-200-soles-consulta-dni"+location.search+location.hash)</script></head>'
+             '<body><p><a href="/guias/bono-fen-200-soles-consulta-dni">Ir a la guía del Bono FEN de S/ 200</a></p></body></html>')
